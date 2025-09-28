@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contoh Web: Navbar + Video</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#2563eb; --muted:#6b7280;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;background:var(--bg);color:#0f1724}
+    /* Navigation */
+    .site-header{background:linear-gradient(90deg,#ffffffcc,var(--bg));position:sticky;top:0;z-index:40;border-bottom:1px solid #e6ecf6}
+    .nav{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:inline-grid;place-items:center;color:white;font-weight:700}
+    .menu{display:flex;gap:12px;align-items:center}
+    .menu a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+    .menu a.active{color:var(--accent);background:rgba(37,99,235,0.06)}
+    /* mobile */
+    .hamburger{display:none;background:none;border:0;padding:6px;border-radius:8px;cursor:pointer}
+    .hamburger svg{display:block}
+    @media (max-width:780px){
+      .menu{position:absolute;right:18px;top:64px;flex-direction:column;background:var(--card);box-shadow:0 8px 30px rgba(15,23,42,0.07);padding:10px;border-radius:10px;display:none}
+      .menu.show{display:flex}
+      .hamburger{display:inline-block}
+    }
+
+    /* Page layout */
+    .container{max-width:var(--maxw);margin:28px auto;padding:0 18px}
+    .hero{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.04);flex:1;min-width:300px}
+    h1{margin:0 0 8px 0;font-size:20px}
+    p.lead{margin:0 0 12px 0;color:var(--muted)}
+
+    /* Video styling */
+    .video-wrap{display:flex;flex-direction:column;gap:12px}
+    video{width:100%;height:auto;border-radius:10px;background:black;box-shadow:0 8px 30px rgba(2,6,23,0.06);outline:0}
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .btn{background:var(--accent);color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .btn.secondary{background:#eef2ff;color:var(--accent)}
+    .meta{color:var(--muted);font-size:13px}
+
+    footer{max-width:var(--maxw);margin:28px auto;padding:18px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <a class="brand" href="#">
+        <span class="logo">AD</span>
+        <div>
+          <div style="font-weight:700">SEBAT</div>
+          <div style="font-size:12px;color:var(--muted)">Sentani Barat</div>
+        </div>
+      </a>
+
+      <button class="hamburger" aria-expanded="false" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M4 6h16M4 12h16M4 18h16" stroke="#0f1724" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="menu" id="menu">
+        <a href="#" class="active">Home</a>
+        <a href="#video">Video</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="card" style="flex:2">
+        <h1 id="headline">Video Creepy/Gore:  Wanita yang di mutilasi oleh kartel</h1>
+        <p class="lead">Penganiayaan yang dilakukan kepada seorang wanita, yang diduga punya keluarga kartel/mafia.</p>
+
+        <div id="video" class="video-wrap" aria-label="Video player">
+          <!-- Contoh video publik (MDN) dipakai sebagai placeholder; ganti dengan milikmu -->
+          <video id="player" controls autoplay preload="metadata" poster="asia_women.jpg">
+            <!-- contoh sumber publik; ganti dengan src lokal atau URL lain jika perlu -->
+            <source src="anak_kartel.mp4" type="video/mp4">
+            <!-- subtitle contoh (inline VTT bisa ditukar jika punya file .vtt) -->
+            <track label="Indonesia" kind="subtitles" srclang="id" default>
+            Browser Anda tidak mendukung elemen video. Silakan unduh videonya atau gunakan browser modern.
+          </video>
+
+          <div class="controls" aria-hidden>
+            <button class="btn" id="playPause">Play / Pause</button>
+            <button class="btn secondary" id="muteUnmute">Mute / Unmute</button>
+            <button class="btn secondary" id="fullscreen">Fullscreen</button>
+            <div style="flex:1"></div>
+            <div class="meta">Durasi: <span id="duration">--:--</span> — Status: <span id="status">idle</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" id="about" aria-labelledby="about-heading" style="flex:1;min-width:260px">
+        <h2 id="about-heading" style="margin-top:0">Tentang</h2>
+        <p class="meta">Halaman ini mengandung video kekerasan atau semacamnya. saya tidak menyarankan anda untuk menonton video ini, jika anda sangat sensitif atau punya trauma.</p>
+        <hr style="border:0;height:1px;background:#eef2ff;margin:12px 0">
+        <h3 class="kategori" style="margin:8px 0">Kategori</h3>
+        <ul style="margin:6px 0 0 18px;color:var(--muted)">
+          <li>Creepy<source src=""></li>
+          <li>Gore<track></li>
+          <li>Buly</li>
+        </ul>
+      </aside>
+    </section>
+    
+    <section class="card" id="contact" aria-labelledby="contact-heading" style="margin-top:18px">
+      <h2 id="contact-heading">Note</h2>
+      <p class="note">Pastikan anda punya cukup nyali untuk menonton video-video yang ada di sini.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 — AnengDen
+  </footer>
+
+  <script>
+    // Hamburger toggle
+    const ham = document.querySelector('.hamburger');
+    const menu = document.getElementById('menu');
+    ham.addEventListener('click', () => {
+      const is = menu.classList.toggle('show');
+      ham.setAttribute('aria-expanded', String(is));
+    });
+
+    // Simple video controls
+    const video = document.getElementById('player');
+    const playBtn = document.getElementById('playPause');
+    const muteBtn = document.getElementById('muteUnmute');
+    const fsBtn = document.getElementById('fullscreen');
+    const statusEl = document.getElementById('status');
+    const durEl = document.getElementById('duration');
+
+     function formatTime(s){
+  if (isNaN(s)) return '--:--';
+  
+  // Batasi maksimal 20 menit (1200 detik)
+  if (s > 1200) s = 1200;
+
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+
+    video.addEventListener('loaddatabase', () => {
+      durEl.textContent = formatTime(video.duration);
+    });
+
+    video.addEventListener('play', () => statusEl.textContent = 'playing');
+    video.addEventListener('pause', () => statusEl.textContent = 'paused');
+    video.addEventListener('ended', () => statusEl.textContent = 'ended');
+
+    playBtn.addEventListener('click', () => {
+      if (video.paused) video.play(); else video.pause();
+    });
+
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+    });
+
+    fsBtn.addEventListener('click', async () => {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await video.requestFullscreen().catch(()=>{ /* ignore */});
+      }
+    });
+
+    // highlight active nav on scroll / click
+    document.querySelectorAll('.menu a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+    // Accessibility: keyboard shortcuts (space -> play/pause; m -> mute)
+    document.addEventListener('keydown', (e)=>{
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        if (video.paused) video.play(); else video.pause();
+      } else if (e.key === 'm' || e.key === 'M') {
+        video.muted = !video.muted;
+      }
+    });
+  </script>
+</body>
+</html>
